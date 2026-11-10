@@ -1,19 +1,35 @@
 package lab4;
 
+/**
+ * Class Pawn extends abstract class Figure.
+ *
+ * @author Saul Garcia
+ * @version 1.0
+ * @since 2026-10-17
+ */
 public class Pawn extends Figure {
 
-    // Empty Constructor
+    /**Empty Constructor 
+    sets all fields value to a default value uisng the super()
+     */
     public Pawn() {
         super();
     }
 
-    // Constructor with parameters
+    /** Constructor sets all fields values to value passed by the parameters
+    @param pieceName is the name of the Figure
+    @param pieceColor is the color of the Pawn (white or black)
+    @param start_pos_X is the position of the Pawn in the x-axis
+    @param start_pos_Y is the position of the Pawn in the y-axis
+     */
     public Pawn(PieceType pieceName, Color pieceColor,
             LocationX start_pos_X, int start_pos_Y) {
         super(pieceName, pieceColor, start_pos_X, start_pos_Y);
     }
 
-    // Checks if the Pawn can move to the target position
+    /** method moveTo overrides the function from Figure and apply the Pawn logic
+     * @return True or False if the Pawn can move
+     */
     @Override
     public boolean moveTo(LocationX targetX, int targetY) {
 
@@ -44,6 +60,9 @@ public class Pawn extends Figure {
         }
     }
 
+    /** method toString returns a formatted String to get the Pawn info
+     * @return string of the Pawn info
+     */
     @Override
     public String toString() {
         return "Color: " + getColor() + "\n"

@@ -1,14 +1,28 @@
 package lab4;
 
+/**
+ * Class King extends the class Queen.
+ *
+ * @author Saul Garcia
+ * @version 1.0
+ * @since 2026-10-17
+ */
 public class King extends Queen {
 
-    // Constructor with parameters
+    /** Constructor sets all fields values to value passed by the parameters
+    @param pieceName is the name of the Figure
+    @param pieceColor is the color of the King (white or black)
+    @param start_pos_X is the position of the King in the x-axis
+    @param start_pos_Y is the position of the King in the y-axis
+     */
     public King(PieceType pieceName, Color pieceColor,
             LocationX start_pos_X, int start_pos_Y) {
         super(pieceName, pieceColor, start_pos_X, start_pos_Y);
     }
 
-    // King can move one square in any direction
+   /** method moveTo use the Queen logic from the function with the same name
+     * @return True or False if piece can move as a King(Using the Queen logic, that uses the Rook and Bishop logic)
+     */
     @Override
     public boolean moveTo(LocationX targetX, int targetY) {
 
@@ -30,6 +44,9 @@ public class King extends Queen {
         }
     }
 
+    /** method toString returns a formatted String to get the King info
+     * @return string of the King info
+     */
     @Override
     public String toString() {
         return "Color: " + getColor() + "\n"

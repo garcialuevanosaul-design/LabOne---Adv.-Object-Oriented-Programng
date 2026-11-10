@@ -1,19 +1,34 @@
 package lab4;
 
+/**
+ * Class Knight extends abstract class Figure.
+ *
+ * @author Saul Garcia
+ * @version 1.0
+ * @since 2026-10-17
+ */
 public class Knight extends Figure {
 
-    // Empty Constructor
+    /**Empty Constructor 
+    sets all fields value to a default value uisng the super()
+     */
     public Knight() {
         super();
     }
 
-    // Constructor with parameters
-    public Knight(PieceType pieceName, Color pieceColor,
+    /** Constructor sets all fields values to value passed by the parameters
+    @param pieceName is the name of the Figure
+    @param pieceColor is the color of the Knight (white or black)
+    @param start_pos_X is the position of the Knight in the x-axis
+    @param start_pos_Y is the position of the Knight in the y-axis
+     */    public Knight(PieceType pieceName, Color pieceColor,
             LocationX start_pos_X, int start_pos_Y) {
         super(pieceName, pieceColor, start_pos_X, start_pos_Y);
     }
 
-    // Validates that the Knight moves in an L-shape
+    /** method moveTo overrides the function from Figure and apply the Knight logic
+     * @return True or False if the Knight can move
+     */
     @Override
     public boolean moveTo(LocationX targetX, int targetY) {
 
@@ -35,6 +50,9 @@ public class Knight extends Figure {
         }
     }
 
+    /** method toString returns a formatted String to get the Knight info
+     * @return string of the Knight info
+     */
     @Override
     public String toString() {
         return "Color: " + getColor() + "\n"

@@ -1,14 +1,28 @@
 package lab4;
 
+/**
+ * Class Queen that extends Rook and implements interface IntBishop.
+ *
+ * @author Saul Garcia
+ * @version 1.0
+ * @since 2026-10-17
+ */
 public class Queen extends Rook implements IntBishop {
 
-    // Constructor with parameters
+    /** Constructor sets all fields values to value passed by the parameters
+    @param pieceName is the name of the Figure
+    @param pieceColor is the color of the Queen (white or black)
+    @param start_pos_X is the position of the Queen in the x-axis
+    @param start_pos_Y is the position of the Queen in the y-axis
+     */
     public Queen(PieceType pieceName, Color pieceColor,
             LocationX start_pos_X, int start_pos_Y) {
         super(pieceName, pieceColor, start_pos_X, start_pos_Y);
     }
 
-    // Queen can move diagonally like a Bishop
+    /** method moveToBishop in Queen override the method from Intbishop
+     * @return True or False if piece can move as a Bishop
+     */
     @Override
     public boolean moveToBishop(LocationX targetX, int targetY) {
 
@@ -30,13 +44,18 @@ public class Queen extends Rook implements IntBishop {
         }
     }
 
-    // Queen moves like a rook or bishop
+   /** method moveTo use the Rook logic and the Bishop logic from iits interface, and applies them on a single function
+     * @return True or False if piece can move as a Queen (using the Rook AND Bishop logic)
+     */
     @Override
     public boolean moveTo(LocationX targetX, int targetY) {
         return super.moveTo(targetX, targetY)
                 || moveToBishop(targetX, targetY);
     }
 
+    /** method toString returns a formatted String to get the Queen info
+     * @return string of the Queen info
+     */
     @Override
     public String toString() {
         return "Color: " + getColor() + "\n"
